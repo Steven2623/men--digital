@@ -13,6 +13,12 @@ export const routes: Routes = [
     path: 'login',
     loadComponent: () => import('./features/auth/login/login.component').then((m) => m.LoginComponent)
   },
+   {
+    path: 'menu/:companyId',
+    loadComponent: () =>
+      import('./features/public/menu-public/menu-public.component').then(
+       (m) => m.MenuPublicComponent)
+  },
   {
     path: 'admin',
     canActivate: [authGuard],
@@ -59,6 +65,7 @@ export const routes: Routes = [
             (m) => m.CompanyManagementComponent
           )
       }
+      
     ]
   },
   {

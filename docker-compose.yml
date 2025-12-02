@@ -1,4 +1,4 @@
-version: '3.9'
+
 
 services:
   backend:
@@ -14,6 +14,7 @@ services:
       SPRING_DATASOURCE_PASSWORD: ${DB_PASS}
       APP_JWT_SECRET: ${APP_JWT_SECRET}
       CORS_ORIGIN: ${CORS_ORIGIN}
+      APP_FRONTEND_BASE_URL: http://localhost:4200
     networks:
       - menunet
     restart: unless-stopped

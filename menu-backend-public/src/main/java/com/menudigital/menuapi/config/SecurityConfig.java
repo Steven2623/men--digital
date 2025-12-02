@@ -12,7 +12,7 @@ public class SecurityConfig {
   private final JwtAuthFilter jwtAuthFilter; private final UserDetailsService userDetailsService;
   @Bean public SecurityFilterChain chain(HttpSecurity http) throws Exception {
     http.csrf(csrf->csrf.disable()).cors(c->c.configurationSource(corsConfigurationSource())).sessionManagement(sm->sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-      .authorizeHttpRequests(a->a.requestMatchers("/api/auth/**","/v3/api-docs/**","/swagger-ui.html","/swagger-ui/**","/api/companies/**").permitAll()
+      .authorizeHttpRequests(a->a.requestMatchers("/api/auth/**","/v3/api-docs/**","/swagger-ui.html","/swagger-ui/**","/api/companies/**", "/api/qrs/**").permitAll()
       .requestMatchers(HttpMethod.GET,"/api/public/**").permitAll().anyRequest().authenticated())
       .authenticationProvider(provider()).addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class); return http.build();
   }

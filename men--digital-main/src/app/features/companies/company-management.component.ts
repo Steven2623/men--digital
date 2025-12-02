@@ -5,6 +5,7 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CompanyService } from '../../core/services/company.service';
 import { Company } from '../../core/models/company.model';
 import { EMAIL_REGEX } from '../../core/constants/validation.constants';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-company-management',
@@ -21,6 +22,9 @@ export class CompanyManagementComponent {
   readonly selectedCompanyId = signal<string | null>(null);
   readonly feedbackMessage = signal<string | null>(null);
   readonly isSaving = signal(false);
+
+  /** 🔥 BASE URL del backend para generar QR */
+  readonly qrBaseUrl = `${environment.apiBaseUrl}/qrs/menu`;
 
   readonly companyForm = this.fb.nonNullable.group({
     taxId: ['', [Validators.required, Validators.pattern(/^\d{11,13}$/)]],
@@ -90,5 +94,11 @@ export class CompanyManagementComponent {
     }
 
     this.companyService.delete(companyId).subscribe();
+  }
+
+  /** 🔥 Método para abrir o descargar el QR */
+  openQr(companyId: string) {
+    const url = `${this.qrBaseUrl}/${companyId}`;
+    window.open(url, '_blank');
   }
 }

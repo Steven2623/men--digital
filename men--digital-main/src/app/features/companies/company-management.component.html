@@ -100,6 +100,7 @@
               <p class="company-info__contact">{{ company.phone }}</p>
             </td>
             <td class="table__actions">
+              <button (click)="openQr(company.id)">Ver QR</button>
               <button type="button" (click)="edit(company)">Editar</button>
               <button type="button" class="danger" (click)="delete(company.id)">Eliminar</button>
             </td>
